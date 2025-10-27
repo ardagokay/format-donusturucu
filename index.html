@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Format Dönüştürücü by Arda Gökay - Ücretsiz Dosya Dönüştürme</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>İşleniyor...</p>
+    </div>
+    <div id="toastContainer" class="toast-container"></div>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-file-code"></i>
+                <span>Format Dönüştürücü</span>
+            </div>
+            <nav class="nav">
+                <a href="#home">Ana Sayfa</a>
+                <a href="#features">Özellikler</a>
+                <a href="#about">Hakkımda</a>
+                <a href="#contact">İletişim</a>
+                <button id="themeToggle" class="theme-toggle" title="Tema Değiştir (Ctrl+D)">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <section id="home" class="hero-banner">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Profesyonel</span> Format Dönüştürme
+                </h1>
+                <p class="hero-subtitle">
+                    Tüm dosya dönüşümlerinizi tek bir yerde, hızlı ve güvenli bir şekilde yapın.
+                    <strong>%100 Ücretsiz, Sınırsız Kullanım!</strong>
+                </p>
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <i class="fas fa-infinity"></i>
+                        <span>Sınırsız Dönüşüm</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Güvenli & Gizli</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Hızlı İşlem</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Mobil Uyumlu</span>
+                    </div>
+                </div>
+                <a href="#converter" class="hero-cta">
+                    <i class="fas fa-rocket"></i>
+                    Hemen Başla
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <div class="stat-number" id="totalConversions">0</div>
+                    <div class="stat-label">Toplam Dönüşüm</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-number" id="successRate">100%</div>
+                    <div class="stat-label">Başarı Oranı</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <div class="stat-number" id="pdfOperations">0</div>
+                    <div class="stat-label">PDF İşlemi</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-image"></i>
+                    <div class="stat-number" id="imageOperations">0</div>
+                    <div class="stat-label">Görsel İşlemi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main id="converter" class="container main-content">
+        <section class="converter-section">
+            <h2 class="section-title">Dönüştürme İşlemi Seçin</h2>
+            <div class="converter-categories">
+                <div class="category">
+                    <h3><i class="fas fa-file-pdf"></i> Görsel → PDF</h3>
+                    <div class="converter-grid">
+                        <button class="converter-btn" data-converter="jpg-to-pdf">
+                            <i class="fas fa-image"></i>
+                            <span>JPG to PDF</span>
+                        </button>
+                        <button class="converter-btn" data-converter="png-to-pdf">
+                            <i class="fas fa-image"></i>
+                            <span>PNG to PDF</span>
+                        </button>
+                        <button class="converter-btn" data-converter="webp-to-pdf">
+                            <i class="fas fa-image"></i>
+                            <span>WebP to PDF</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="category">
+                    <h3><i class="fas fa-image"></i> PDF → Görsel</h3>
+                    <div class="converter-grid">
+                        <button class="converter-btn" data-converter="pdf-to-jpg">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF to JPG</span>
+                        </button>
+                        <button class="converter-btn" data-converter="pdf-to-png">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF to PNG</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="category">
+                    <h3><i class="fas fa-tools"></i> PDF İşlemleri</h3>
+                    <div class="converter-grid">
+                        <button class="converter-btn" data-converter="merge-pdf">
+                            <i class="fas fa-object-group"></i>
+                            <span>PDF Birleştir</span>
+                        </button>
+                        <button class="converter-btn" data-converter="split-pdf">
+                            <i class="fas fa-cut"></i>
+                            <span>PDF Böl</span>
+                        </button>
+                        <button class="converter-btn" data-converter="rotate-pdf">
+                            <i class="fas fa-redo"></i>
+                            <span>PDF Döndür</span>
+                        </button>
+                        <button class="converter-btn" data-converter="compress-pdf">
+                            <i class="fas fa-compress"></i>
+                            <span>PDF Sıkıştır</span>
+                        </button>
+                        <button class="converter-btn" data-converter="extract-pages">
+                            <i class="fas fa-file-export"></i>
+                            <span>Sayfa Çıkar</span>
+                        </button>
+                        <button class="converter-btn" data-converter="organize-pdf">
+                            <i class="fas fa-sort"></i>
+                            <span>PDF Düzenle</span>
+                        </button>
+                        <button class="converter-btn" data-converter="protect-pdf">
+                            <i class="fas fa-lock"></i>
+                            <span>PDF Şifrele</span>
+                        </button>
+                        <button class="converter-btn" data-converter="unlock-pdf">
+                            <i class="fas fa-unlock"></i>
+                            <span>PDF Kilidini Aç</span>
+                        </button>
+                        <button class="converter-btn" data-converter="watermark-pdf">
+                            <i class="fas fa-copyright"></i>
+                            <span>Filigran Ekle</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="category">
+                    <h3><i class="fas fa-exchange-alt"></i> Görsel Dönüştürme</h3>
+                    <div class="converter-grid">
+                        <button class="converter-btn" data-converter="jpg-to-png">
+                            <i class="fas fa-image"></i>
+                            <span>JPG to PNG</span>
+                        </button>
+                        <button class="converter-btn" data-converter="png-to-jpg">
+                            <i class="fas fa-image"></i>
+                            <span>PNG to JPG</span>
+                        </button>
+                        <button class="converter-btn" data-converter="webp-to-jpg">
+                            <i class="fas fa-image"></i>
+                            <span>WebP to JPG</span>
+                        </button>
+                        <button class="converter-btn" data-converter="webp-to-png">
+                            <i class="fas fa-image"></i>
+                            <span>WebP to PNG</span>
+                        </button>
+                        <button class="converter-btn" data-converter="compress-image">
+                            <i class="fas fa-compress-alt"></i>
+                            <span>Görsel Sıkıştır</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="uploadSection" class="upload-section" style="display: none;">
+            <h2 class="section-title">Dosyalarınızı Yükleyin</h2>
+            <div id="dropZone" class="drop-zone">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Dosyaları buraya sürükleyin veya tıklayın</p>
+                <input type="file" id="fileInput" multiple accept="image/*,application/pdf">
+                <span class="file-info">veya dosya seçmek için tıklayın</span>
+            </div>
+            <div id="filePreview" class="file-preview"></div>
+            <div id="optionsPanel" class="options-panel"></div>
+            <div class="action-buttons">
+                <button id="convertBtn" class="btn btn-primary">
+                    <i class="fas fa-magic"></i>
+                    Dönüştür
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-times"></i>
+                    Temizle
+                </button>
+            </div>
+            <div id="downloadSection" class="download-section"></div>
+        </section>
+        <section id="features" class="features-section">
+            <h2 class="section-title">Neden Bizi Seçmelisiniz?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>%100 Ücretsiz</h3>
+                    <p>Tüm özellikler tamamen ücretsiz, hiçbir ücret yok!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Sınırsız Kullanım</h3>
+                    <p>Dosya boyutu veya dönüşüm sayısı limiti yok!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Güvenli & Gizli</h3>
+                    <p>Dosyalarınız tarayıcınızda işlenir, sunucuya yüklenmez!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightning-bolt"></i>
+                    </div>
+                    <h3>Hızlı İşlem</h3>
+                    <p>Modern teknoloji ile saniyeler içinde dönüştürme!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Her Cihazda</h3>
+                    <p>Mobil, tablet ve masaüstünde mükemmel çalışır!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Çoklu Format</h3>
+                    <p>20+ farklı dönüşüm ve işlem seçeneği!</p>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="about-section">
+            <h2 class="section-title">Hakkımda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Merhaba! Ben Arda Gökay, yazılım geliştiriciyim ve bu projeyi kullanıcıların dosya dönüştürme işlemlerini kolaylaştırmak için geliştirdim. Bu profosyonellikte internet sitesi isterseniz aşağıda iletişim bilgilerimi bulabilirsiniz.</p>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-content">
+                <p class="contact-intro">Sorularınız, önerileriniz veya geri bildirimleriniz için benimle iletişime geçebilirsiniz:</p>
+                <div class="social-links">
+                    <a href="https://github.com/ardagokay" target="_blank" class="social-link github">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://wa.me/905383751633" target="_blank" class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://instagram.com/ardagky01" target="_blank" class="social-link instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <div class="shortcuts-info">
+            <button id="shortcutsToggle" class="shortcuts-toggle">
+                <i class="fas fa-keyboard"></i>
+            </button>
+            <div id="shortcutsPanel" class="shortcuts-panel">
+                <h3>Klavye Kısayolları</h3>
+                <ul>
+                    <li><kbd>Ctrl</kbd> + <kbd>U</kbd> - Dosya Yükle</li>
+                    <li><kbd>Ctrl</kbd> + <kbd>D</kbd> - Tema Değiştir</li>
+                    <li><kbd>Esc</kbd> - Temizle</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Format Dönüştürücü by <strong>Arda Gökay</strong>. Tüm hakları saklıdır.</p>
+            <p class="footer-note">
+                <i class="fas fa-shield-alt"></i>
+                Dosyalarınız güvende! Tüm işlemler tarayıcınızda gerçekleşir.
+            </p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>
